@@ -1,9 +1,9 @@
-const CACHE = 'metronome-v3';   // 改版時請改成 v2、v3…
+const CACHE = 'metronome-v4';   // 改版時請改成 v2、v3…
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
