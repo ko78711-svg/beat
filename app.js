@@ -10,7 +10,7 @@ const worker = new Worker(URL.createObjectURL(new Blob(
   {type: 'text/javascript'})));
 worker.onmessage = schedule;
 
-const accent = i => i === 0 ? 2 : (beats === 6 && i === 3 ? 1 : 0);
+const accent = i => i === 0 ? 2 : ((beats === 6 && i === 3) || (beats === 8 && i === 4) ? 1 : 0);
 
 function click(time, level) {
   const osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -56,7 +56,7 @@ function schedule() {
   while (nextTime < ctx.currentTime + ahead) {
     sound === 'voice' ? voice(nextTime, beat) : click(nextTime, accent(beat));
     queue.push({time: nextTime, beat, length: 60 / bpm});
-    nextTime += 60 / bpm;     // 6/8 時 BPM 以八分音符計
+    nextTime += 60 / bpm;     // 6/8、8/8 時 BPM 以八分音符計
     beat = (beat + 1) % beats;
   }
 }
@@ -91,9 +91,9 @@ async function toggle() {
   $('play').textContent = playing ? '停止' : '開始';
 }
 
-// 選用：放入 voice/1.mp3 ~ 6.mp3 即自動改用音檔
+// 選用：放入 voice/1.mp3 ~ 8.mp3 即自動改用音檔
 function loadVoices() {
-  for (let i = 0; i < 6; i++)
+  for (let i = 0; i < 8; i++)
     fetch(`voice/${i + 1}.mp3`)
       .then(r => r.ok ? r.arrayBuffer() : Promise.reject())
       .then(a => ctx.decodeAudioData(a))
