@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--bg:#17110e;--wood:#2b1f19;--line:#503b2d;--text:#f3e9dc;--brass:#d5ac62;--strong:#ff684f;--weak:#62d2c3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans TC",sans-serif;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+main{width:min(100%,440px);display:grid;gap:16px}
+section{display:grid;gap:14px}
+.stage{justify-items:center}
+.pendulum{height:min(22vh,180px);width:100%;position:relative}
+#arm{position:absolute;bottom:0;left:50%;width:4px;height:100%;background:var(--brass);transform-origin:bottom;border-radius:2px}
+#arm b{position:absolute;top:22%;left:-12px;border:14px solid transparent;border-top:22px solid var(--brass)}
+output{font:700 clamp(64px,14vh,120px)/1 Georgia,serif;color:var(--weak)}
+output.strong{color:var(--strong)}
+#dots{display:flex;gap:14px}
+#dots i{width:22px;height:22px;border-radius:50%;background:var(--line)}
+#dots i.accent{outline:2px solid var(--strong);outline-offset:2px}
+#dots i.on{background:var(--weak);box-shadow:0 0 18px var(--weak)}
+#dots i.accent.on{background:var(--strong);box-shadow:0 0 24px var(--strong)}
+button{font:600 18px inherit;font-family:inherit;color:var(--text);background:var(--wood);border:1px solid var(--line);border-radius:12px;min-height:56px;cursor:pointer;touch-action:manipulation;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--text)}
+button[aria-pressed=true]{background:var(--brass);color:var(--bg)}
+.tempo{display:flex;justify-content:space-between;align-items:center}
+.tempo button{width:72px;font-size:32px}
+.tempo strong{font:700 44px Georgia,serif}
+input{width:100%;height:36px;accent-color:var(--brass)}
+.group,.actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+#play{min-height:76px;font-size:24px;background:var(--text);color:var(--bg)}
+#tap{min-height:76px}
+@media(min-width:800px) and (orientation:landscape){main{width:860px;grid-template-columns:1fr 1fr;align-items:center;gap:48px}}

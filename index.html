@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>節拍器</title>
+<meta name="theme-color" content="#17110e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div class="pendulum" aria-hidden="true"><i id="arm"><b></b></i></div>
+    <output id="count">1</output>
+    <div id="dots"></div>
+  </section>
+  <section>
+    <div class="tempo"><button id="minus" aria-label="減 1 BPM">−</button>
+      <p><strong id="bpmText">100</strong> BPM</p>
+      <button id="plus" aria-label="加 1 BPM">＋</button></div>
+    <input id="bpm" type="range" min="40" max="240" value="100" aria-label="速度">
+    <div class="group" id="meters"><button data-v="2">2/4</button><button data-v="3">3/4</button><button data-v="4">4/4</button><button data-v="6">6/8</button></div>
+    <div class="group" id="sounds"><button data-v="click">滴答聲</button><button data-v="voice">人聲數拍</button></div>
+    <div class="actions"><button id="tap">點擊測速</button><button id="play">開始</button></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
